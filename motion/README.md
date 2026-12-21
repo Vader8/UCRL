@@ -88,6 +88,7 @@ npm run render:stingers                   # усі формати + демо (п
 npm run render:stingers -- stripes slpk   # лише вибрані
 npm run render:stingers -- --prores       # ще й ProRes 4444 в out/ (для DaVinci / Premiere)
 npm run render:stingers -- --encode       # лише перекодувати вже готові кадри
+npm run render:stingers -- --reel-only    # лише демо-ролик
 ```
 
 - `meta.json` — назви, тривалості й точки переходу (одне джерело для композицій і рендера).

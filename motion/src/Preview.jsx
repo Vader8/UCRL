@@ -40,12 +40,12 @@ export const SceneA = () => {
   );
 };
 
-export const SceneB = () => {
+export const SceneB = ({ bg = Y }) => {
   const f = useCurrentFrame(); // від моменту зміни сцени
   const rise = (d) => interpolate(f, [20 + d, 56 + d], [70, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
   const s = interpolate(f, [0, 130], [1.06, 1], { ...clamp, easing: Easing.out(Easing.quad) });
   return (
-    <AbsoluteFill style={{ background: Y, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: bg, overflow: 'hidden' }}>
       <AbsoluteFill style={{ justifyContent: 'center', padding: '0 150px', transform: `scale(${s})`, transformOrigin: '30% 50%' }}>
         <div style={{ transform: `translateY(${rise(0)}px)` }}>
           <Kicker color={Y} bg="#000">

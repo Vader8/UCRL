@@ -29,7 +29,8 @@ export const Reel = ({ stingers = true }) => {
         const next = PLAN[i];
         return (
           <Sequence key={from} from={from} durationInFrames={bounds[i + 1] - from}>
-            <Scene />
+            {/* друга сцена світла, щоб жовті шари переходів було видно */}
+            <Scene bg="#F5F5F0" />
             {next && <Tag i={i} title={next.title} dark={i % 2 === 1} />}
           </Sequence>
         );

@@ -8,6 +8,7 @@
  *   out/ucrl-stinger-<назва>-alpha.mov                      — ProRes 4444, лише з --prores
  *
  *   node scripts/render-stingers.js [hex kickoff stripes replay slpk] [--encode] [--prores] [--no-reel]
+ * --reel-only — лише демо-ролик із наявних кадрів стінгерів.
  * --encode — не рендерити кадри заново, лише перекодувати наявні.
  * Потрібен ffmpeg із libvpx-vp9 і libx264. CHROME=/шлях — свій chrome-headless-shell.
  */
@@ -25,7 +26,7 @@ const browserExecutable = process.env.CHROME || (fs.existsSync(LOCAL) ? LOCAL : 
 
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
-const list = META.filter((m) => !args.some((a) => META.some((x) => x.name === a)) || args.includes(m.name));
+const list = META.filter((m) => !flag('--reel-only') && (!args.some((a) => META.some((x) => x.name === a)) || args.includes(m.name)));
 const ff = (...a) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...a.flat()], { stdio: 'inherit' });
 const wav = (m) => path.join(ROOT, 'public', m.sound);
 const seq = (n) => ['-framerate', '60', '-i', path.join(FRAMES, n, '%03d.png')];
@@ -79,19 +80,24 @@ async function main() {
     ff('-f', 'lavfi', '-i', `color=0x00FF00:s=1920x1080:r=60:d=${m.duration / 60}`, seq(m.name), '-i', wav(m), '-filter_complex', '[0]format=gbrp[b];[b][1]overlay=format=gbrp:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-crf', '14', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', `${file}-greenscreen.mp4`);
     if (flag('--prores')) ff(seq(m.name), '-i', wav(m), '-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-c:a', 'pcm_s16le', path.join(ROOT, 'out', `ucrl-stinger-${m.name}-alpha.mov`));
   }
-  if (!flag('--no-reel')) {
+  const missing = META.filter((m) => !fs.existsSync(path.join(FRAMES, m.name, '000.png')));
+  if (!flag('--no-reel') && missing.length) console.log('демо пропущено, немає кадрів:', missing.map((m) => m.name).join(', '));
+  else if (!flag('--no-reel')) {
     let at = HOLD;
     const inputs = [];
+    // звук демо збираємо окремо: стінгери по черзі, з паузами між ними
+    const track = path.join(ROOT, 'out', 'reel.wav');
     const v = ['[0]format=gbrp[v0]'];
     const a = [];
     META.forEach((m, i) => {
-      inputs.push(...seq(m.name), '-i', wav(m));
-      v.push(`[${1 + 2 * i}]setpts=PTS+${at}/60/TB[s${i}]`, `[v${i}][s${i}]overlay=format=gbrp:eof_action=pass[v${i + 1}]`);
-      a.push(`[${2 + 2 * i}]adelay=${Math.round((at / 60) * 1000)}:all=1[a${i}]`);
+      inputs.push('-itsoffset', String(at / 60), ...seq(m.name));
+      v.push(`[v${i}][${1 + i}]overlay=format=gbrp:eof_action=pass[v${i + 1}]`);
+      a.push(`[${i}]adelay=${Math.round((at / 60) * 1000)}:all=1[a${i}]`);
       at += m.duration + HOLD;
     });
     const n = META.length;
-    ff(seq('reel'), inputs, '-filter_complex', [...v, `[v${n}]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`, ...a, `${META.map((_, i) => `[a${i}]`).join('')}amix=inputs=${n}:normalize=0,apad[a]`].join(';'), '-map', '[v]', '-map', '[a]', '-shortest', '-c:v', 'libx264', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', path.join(OUT, 'stingers-preview.mp4'));
+    ff(META.map((m) => ['-i', wav(m)]).flat(), '-filter_complex', [...a, `${META.map((_, i) => `[a${i}]`).join('')}amix=inputs=${n}:normalize=0:duration=longest,apad=whole_dur=${(at + 10) / 60}[a]`].join(';'), '-map', '[a]', track);
+    ff(seq('reel'), inputs, '-i', track, '-filter_complex', [...v, `[v${n}]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`].join(';'), '-map', '[v]', '-map', `${n + 1}:a`, '-c:v', 'libx264', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', path.join(OUT, 'stingers-preview.mp4'));
   }
   for (const f of fs.readdirSync(OUT)) console.log(f, `${(fs.statSync(path.join(OUT, f)).size / 1048576).toFixed(1)} МБ`);
 }
