@@ -56,4 +56,4 @@
 8. **SLPK** — суббренд ліги.
 9. **Файли й генератори** — де лежать вихідники і як перегенерувати.
 
-Готові файли — у вкладці **Assets** (Logos, Patterns, YouTube, Twitch, Stream, Discord, Telegram, Social, Avatars, Wallpapers, Motion). Компоненти інтерфейсу сайту — у вкладці **Components**.
+Готові файли — у вкладці **Assets** (Logos, Patterns, YouTube, Twitch, Stream, Discord, Telegram, Social, Avatars, Wallpapers, Motion, Stingers). Компоненти інтерфейсу сайту — у вкладці **Components**.

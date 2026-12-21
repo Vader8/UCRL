@@ -732,6 +732,56 @@
         "end-screen-guides.png"
       ],
       "tile": "l"
+    },
+    "Stingers": {
+      "files": {
+        "stingers-preview.mp4": {
+          "blob": "da084e47901a9030fa0ce1673d71be31",
+          "name": "stingers-preview.mp4",
+          "size": 7463576,
+          "type": "video/mp4"
+        },
+        "ucrl-stinger-hex.webm": {
+          "blob": "a5e8d6a7a0766f7145eb6c68b64512dc",
+          "name": "ucrl-stinger-hex.webm",
+          "size": 4543724,
+          "type": "video/webm"
+        },
+        "ucrl-stinger-kickoff.webm": {
+          "blob": "04c018bd5f698cb8dd2c093a5bf825a7",
+          "name": "ucrl-stinger-kickoff.webm",
+          "size": 1330528,
+          "type": "video/webm"
+        },
+        "ucrl-stinger-stripes.webm": {
+          "blob": "9ba6a3681af393729bc5d5f623e14b14",
+          "name": "ucrl-stinger-stripes.webm",
+          "size": 1400775,
+          "type": "video/webm"
+        },
+        "ucrl-stinger-replay.webm": {
+          "blob": "c65b24f942118a5be23c8aec4c6e7f5f",
+          "name": "ucrl-stinger-replay.webm",
+          "size": 1561037,
+          "type": "video/webm"
+        },
+        "ucrl-stinger-slpk.webm": {
+          "blob": "fbe2aaf011ac3538f5c73eb07927da8c",
+          "name": "ucrl-stinger-slpk.webm",
+          "size": 780775,
+          "type": "video/webm"
+        }
+      },
+      "name": "Stingers",
+      "order": [
+        "stingers-preview.mp4",
+        "ucrl-stinger-hex.webm",
+        "ucrl-stinger-kickoff.webm",
+        "ucrl-stinger-stripes.webm",
+        "ucrl-stinger-replay.webm",
+        "ucrl-stinger-slpk.webm"
+      ],
+      "tile": "l"
     }
   },
   "blobs": {},
@@ -754,13 +804,14 @@
     "Social",
     "Avatars",
     "Wallpapers",
-    "Motion"
+    "Motion",
+    "Stingers"
   ],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-19T14:43:25Z",
+    "at": "2026-12-21T20:54:34Z",
     "via": "Claude Code",
-    "note": "Discord: анімована іконка з повною емблемою (і окремо зі спрощеним знаком)"
+    "note": "П'ять нових стінгерів для трансляцій: соти, кікофф, смуги, повтор, SLPK"
   },
   "layout": "files",
   "libraries": [],
