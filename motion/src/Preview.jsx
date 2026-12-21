@@ -21,7 +21,7 @@ const Kicker = ({ children, color, bg }) => (
   </div>
 );
 
-const SceneA = () => {
+export const SceneA = () => {
   const f = useCurrentFrame();
   const s = interpolate(f, [0, CUT], [1, 1.05], clamp);
   return (
@@ -40,7 +40,7 @@ const SceneA = () => {
   );
 };
 
-const SceneB = () => {
+export const SceneB = () => {
   const f = useCurrentFrame(); // від моменту зміни сцени
   const rise = (d) => interpolate(f, [20 + d, 56 + d], [70, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
   const s = interpolate(f, [0, 130], [1.06, 1], { ...clamp, easing: Easing.out(Easing.quad) });

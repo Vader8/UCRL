@@ -1,0 +1,7 @@
+[
+  {"name": "hex", "id": "Hex", "title": "Соти", "duration": 100, "cut": 48, "sound": "stinger-hex.wav"},
+  {"name": "kickoff", "id": "Kickoff", "title": "Кікофф", "duration": 94, "cut": 48, "sound": "stinger-kickoff.wav"},
+  {"name": "stripes", "id": "Stripes", "title": "Смуги", "duration": 66, "cut": 30, "sound": "stinger-stripes.wav"},
+  {"name": "replay", "id": "Replay", "title": "Повтор", "duration": 84, "cut": 42, "sound": "stinger-replay.wav"},
+  {"name": "slpk", "id": "Slpk", "title": "SLPK", "duration": 92, "cut": 48, "sound": "stinger-slpk.wav"}
+]

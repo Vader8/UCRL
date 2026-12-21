@@ -12,7 +12,7 @@
 | Вставки для платформ (PNG) | `node tools/brand-kit/render-kit.js [фільтр]` → `brand/kit/<платформа>` |
 | Тексти й макети вставок | `tools/brand-kit/assets.js` |
 | Шрифти для генераторів | `tools/brand-kit/fonts/*.ttf` (Unbounded, Onest, OFL) |
-| Інтро й стінгер | `motion/` (Remotion), `npm run render:*` |
+| Інтро й стінгери | `motion/` (Remotion), `npm run render:*`; готові стінгери — `brand/stingers/` |
 | Цей брендбук (джерело) | `brand/design-system/project/` |
 
 Щоб змінити текст на вставці: відредагуй рядок у `tools/brand-kit/assets.js` і запусти, наприклад, `node tools/brand-kit/render-kit.js youtube`. Потрібні Node.js і Playwright із Chromium.

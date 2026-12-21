@@ -18,7 +18,8 @@
 - `brand/UCRL-emblem-final.psd`, `brand/A-emblem-final.png` — фінальний еталон від користувача (він доопрацьовував у Photoshop). Будь-яке відтворення звіряй з ним.
 - `brand/*-2d*.svg|png|psd`, `B-wordmark`, `C-icon` — ранні варіанти/альтернативи.
 - `brand/ucrl-intro.mp4`, `brand/ucrl-intro-greenscreen.mp4` — моушн-інтро.
-- `brand/ucrl-stinger.webm` (прозорий, для OBS, точка переходу 567 мс), `brand/ucrl-stinger-greenscreen.mp4`, `brand/ucrl-stinger-preview.mp4` — стінгер-перехід.
+- `brand/ucrl-stinger.webm` (прозорий, для OBS, точка переходу 567 мс), `brand/ucrl-stinger-greenscreen.mp4`, `brand/ucrl-stinger-preview.mp4` — перший стінгер-перехід (з кометою; для нових матеріалів бери наступні).
+- `brand/stingers/` — п'ять стінгерів без комети: hex (800 мс), kickoff (800 мс), stripes (500 мс), replay (700 мс), slpk (800 мс); кожен у `.webm` з альфою і `-greenscreen.mp4`, плюс `stingers-preview.mp4`.
 - PSD зберігай через psd-tools; назви шарів латиницею (кирилиця ламає збереження).
 
 На сайті:

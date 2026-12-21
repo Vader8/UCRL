@@ -1,7 +1,7 @@
 {
   "name": "ucrl-motion",
   "private": true,
-  "description": "Моушн-графіка UC RL (Remotion): інтро лого і стінгер-перехід",
+  "description": "Моушн-графіка UC RL (Remotion): інтро лого і стінгер-переходи",
   "scripts": {
     "studio": "remotion studio src/index.jsx",
     "render": "remotion render src/index.jsx UCRLIntro out/ucrl-intro.mp4 --codec h264 --crf 16",
@@ -11,7 +11,9 @@
     "render:stinger-prores": "remotion render src/index.jsx UCRLStinger out/ucrl-stinger-alpha.mov --codec prores --prores-profile 4444 --image-format png --pixel-format yuva444p10le",
     "render:stinger-green": "remotion render src/index.jsx UCRLStingerGreen out/ucrl-stinger-greenscreen.mp4 --codec h264 --crf 12",
     "render:stinger-preview": "remotion render src/index.jsx UCRLStingerPreview out/ucrl-stinger-preview.mp4 --codec h264 --crf 16",
-    "audio:setup": "python3 -m venv .venv && .venv/bin/pip install -r requirements-audio.txt"
+    "audio:setup": "python3 -m venv .venv && .venv/bin/pip install -r requirements-audio.txt",
+    "audio:stingers": ".venv/bin/python scripts/gen-stingers-audio.py",
+    "render:stingers": "node scripts/render-stingers.js"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.549",
