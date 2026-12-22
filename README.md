@@ -68,6 +68,8 @@ node tools/brand-kit/render-kit.js youtube
 
 Анімована іконка сервера Discord (GIF): `node tools/brand-kit/render-animated.js` — повна емблема, або з аргументом `mark` — спрощений знак.
 
+GIF-нагадування «Обери свої ролі» для Discord: `node tools/brand-kit/render-roles-gif.js` → `brand/kit/discord/roles-reminder.gif` (потрібен ffmpeg). Питання, варіанти й моменти натискань — у `QUESTIONS`; якщо на сервері зміняться питання, онови їх там.
+
 Щоб змінити текст на вставці, відредагуй рядок у `assets.js` і перезапусти рендер. Повний перелік файлів і розмірів — у `brand/design-system/project/06-platforms.md` і `09-files.md`.
 
 ## Публікація на GitHub Pages
